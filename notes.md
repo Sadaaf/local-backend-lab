@@ -1,18 +1,49 @@
 # NOTES
 
-## DNS Lookup steps
+## Day 1
+
+### DNS Lookup steps
 
 - browser asks computer to check in local DNS cache if a domain name matches and the corresponding ip address to that address is available then proceeds to negotiate with the server on that address
 
 - If local DNS cache don't have any match for the domain name, it goes through the network to ask the DNS server for a match and proceeds to negotiate with the server
 
-## HTTP Request structure
+### HTTP Request structure
 
 - Start Line -> Headers -> empty line -> body(Optional)
 - It's the structure of an http request
 - The start line has METHOD + PATH + HTTP Version
 
-## HTTP Response structure
+### HTTP Response structure
 
 - HTTP Version + Status Code + reason (Usually in one word ex. CREATED)
 - Optionally it contains a body as well
+
+## Day 2
+
+### CheatSheet
+
+In the "OverTheWire:Bandit" game it uses ssh so the commands I am using are listed below
+
+- ```bash
+  ssh -p [PORT] [USERNAME]@[HOSTNAME]
+  ```
+
+  using this command will prompt for any required password if necessary
+
+- Some example commands are `ls, cd, cat, file, du, find`
+
+- to printout the contents of a file use the `cat` command
+
+- When using bash a file named with dash " - " can be mistaken for a flag for a command. To solve this issue use the format `./-`
+
+- If a file name has a space in the name then it can be referred to by using "\" for example `--file\ name--`
+
+- If a file or folder name starts with "." then it is usually hidden when using the `ls` command. To see it `ls -a` command needs to be used.
+
+- To find a file use find command example with flags with find command `find . -type f -size 1033c -exec file {} + | grep "ASCII text"`
+  - "f" in type flag stands for regular files(ex. jpeg/txt)
+  - "1033c" in -size flag is for the specific size of the file
+  - exec flag is for executing another command on the result of find command which finds the type of data inside a file (ex. ASCII text, empty, data)
+  - {} is a placeholder, it is dynamically filled by find for each file it finds
+  - '-' symbol marks the end of the exec command and '|' uses output from the left of it and use it to run the grep command on
