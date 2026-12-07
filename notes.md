@@ -46,4 +46,4 @@ In the "OverTheWire:Bandit" game it uses ssh so the commands I am using are list
   - "1033c" in -size flag is for the specific size of the file
   - exec flag is for executing another command on the result of find command which finds the type of data inside a file (ex. ASCII text, empty, data)
   - {} is a placeholder, it is dynamically filled by find for each file it finds
-  - '-' symbol marks the end of the exec command and '|' uses output from the left of it and use it to run the grep command on
+  - '-' symbol marks the end of exec command and '|' uses output from the left of it and use it to run the grep command on
