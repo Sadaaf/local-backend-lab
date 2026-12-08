@@ -47,3 +47,11 @@ In the "OverTheWire:Bandit" game it uses ssh so the commands I am using are list
   - exec flag is for executing another command on the result of find command which finds the type of data inside a file (ex. ASCII text, empty, data)
   - {} is a placeholder, it is dynamically filled by find for each file it finds
   - '-' symbol marks the end of exec command and '|' uses output from the left of it and use it to run the grep command on
+
+## Day 5
+
+### GIT
+
+- `git commit` means I am committed to my changes which means my changes will be saved after the most recent change done to which ever branch I am in right now and saved as a commit
+- `git branch` is used to create a parallel working system to other works being done to the system which is helpful to keep track of changes without complicating the main code base and work in a separate branch
+- `git merge` works by merging changes between two branches essentially making them into one
