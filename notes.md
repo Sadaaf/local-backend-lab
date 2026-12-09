@@ -66,3 +66,11 @@ Some Sample SQL Queries are listed below
 - `SELECT * FROM [Table_name] ORDER BY [Column_name] {optional: ASC/DESC}` Selects whole table and orders it according to specified column and can be made to follow ascending or descending order
 - `SELECT * FROM [Table_name]` Selects all column and rows(Whole table)
 - `SELECT * FROM [Table_name] JOIN [Table_name] ON [Table_name].[Column_name] == [Table_name].[Column_name];` Selects all columns and rows(Whole tables) from two tables and join them based on the specified column name
+
+## DAY 7
+
+### Docker and Postgres
+
+- The command to run postgres using docker `docker run --name lab-db --POSTGRES_DB=lab -e POSTGRES_USER=lab -e POSTGRES_PASSWORD=labpass123 -p 5432:5432 -d postgres`
+
+- The command to go inside the container of postgres `docker exec -it lab-db psql -U lab -d lab` and check it is running execute `SELECT version();`

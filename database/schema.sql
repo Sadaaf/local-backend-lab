@@ -1,0 +1,2 @@
+CREATE TABLE users(id SERIAL PRIMARY KEY, name TEXT, email TEXT);
+CREATE TABLE items(id SERIAL PRIMARY KEY, name TEXT, price NUMERIC, owner_id INTEGER REFERENCES users(id));
