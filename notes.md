@@ -55,3 +55,14 @@ In the "OverTheWire:Bandit" game it uses ssh so the commands I am using are list
 - `git commit` means I am committed to my changes which means my changes will be saved after the most recent change done to which ever branch I am in right now and saved as a commit
 - `git branch` is used to create a parallel working system to other works being done to the system which is helpful to keep track of changes without complicating the main code base and work in a separate branch
 - `git merge` works by merging changes between two branches essentially making them into one
+
+## DAY 6
+
+### SQL
+
+Some Sample SQL Queries are listed below
+
+- `SELECT * FROM [Table_name] WHERE [Column_name == "String"]` Selects whole table where the specified columns value matches what is asked
+- `SELECT * FROM [Table_name] ORDER BY [Column_name] {optional: ASC/DESC}` Selects whole table and orders it according to specified column and can be made to follow ascending or descending order
+- `SELECT * FROM [Table_name]` Selects all column and rows(Whole table)
+- `SELECT * FROM [Table_name] JOIN [Table_name] ON [Table_name].[Column_name] == [Table_name].[Column_name];` Selects all columns and rows(Whole tables) from two tables and join them based on the specified column name
