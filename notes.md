@@ -74,3 +74,15 @@ Some Sample SQL Queries are listed below
 - The command to run postgres using docker `docker run --name lab-db --POSTGRES_DB=lab -e POSTGRES_USER=lab -e POSTGRES_PASSWORD=labpass123 -p 5432:5432 -d postgres`
 
 - The command to go inside the container of postgres `docker exec -it lab-db psql -U lab -d lab` and check it is running execute `SELECT version();`
+
+## DAY 9
+
+### Connect API and PostgreSQL
+
+Endpoints and their functionalities are listed below, with SQL representation
+
+- GET `/items` Returns list of all items. a optional query parameter `limit` can be used to limit how many items are returned. `SELECT * FROM items`
+
+- GET `/items/{index}` Returns the exact item from the specified 'index'. `SELECT * FROM items WHERE id = index`
+
+- POST `/items` Adds a new item with a new id for it to the existing list of items. `INSERT INTO items (id, name, price) VALUES (next_available_id, items.name,items.price)`

@@ -1,10 +1,18 @@
+"""FastAPI application for serving and managing the item catalog."""
+
+import psycopg
+import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from dotenv import load_dotenv
 
 app = FastAPI()
+load_dotenv()
 
 
 class Item(BaseModel):
+    """Item model for API requests and responses."""
+
     id: int | None = None
     name: str
     price: int
@@ -19,29 +27,51 @@ items_db = [
 
 @app.get("/health")
 async def health():
+    """Return the API health status."""
     return {"message": "Ok"}
 
 
 @app.get("/items")
 async def get_items(limit: int | None = None):
+    """Return items, optionally limited to the requested number."""
+    items = run_sql("SELECT * FROM items")
     if limit:
-        return items_db[:limit]
-    return items_db
+        return items[:limit]
+    return items
 
 
-@app.get("/items/{index}")
-async def get_index_item(index: int):
-    if index > len(items_db)-1 or index < 0:
-        raise HTTPException(status_code=404, detail="not found")
-    return items_db[index]
+@app.get("/items/{id}")
+async def get_index_item(id: str):
+    """Return the item with the given id or raise a not-found error."""
+    item = run_sql("SELECT * FROM items WHERE id = (%s)", (id,))
+    return item
 
 
 @app.post("/items")
 async def add_items(item: Item):
-    index = len(items_db)
-    item.id = index + 1
-    items_db.append(item)
-    return items_db
+    """Add a new item to the catalog and assign it an identifier."""
+    run_sql("INSERT INTO items (name, price) VALUES (%s, %s)", (item.name, item.price))
+    return run_sql("SELECT * FROM items")
+
+
+@app.get("/db-check")
+def db_check():
+    run_sql("SELECT 1")
+    return {"status": "OK"}
+
+
+def run_sql(sql, params=None):
+    with psycopg.connect(
+        host=os.getenv("DB_HOST"),
+        port=os.getenv("DB_PORT"),
+        dbname=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+    ) as conn:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            if cur.description:
+                return cur.fetchall()
 
 
 # Tutorial Codes
