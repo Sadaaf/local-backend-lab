@@ -1,8 +1,10 @@
 """FastAPI application for serving and managing the item catalog."""
 
 import psycopg
+import secrets
 import os
-from fastapi import FastAPI, HTTPException
+import bcrypt
+from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
@@ -12,46 +14,25 @@ load_dotenv()
 
 class Item(BaseModel):
     """Item model for API requests and responses."""
-
-    id: int | None = None
     name: str
     price: int
 
 
-items_db = [
-    {"id": 1, "name": "Playstation 5", "price": 599},
-    {"id": 2, "name": "RTX 2060", "price": 299},
-    {"id": 3, "name": "2GB DDR5 RAM", "price": 6000},
-]
+class User(BaseModel):
+    name: str
+    email: str
+    password: str
+
+
+class UserCredentials(BaseModel):
+    email: str
+    password: str
 
 
 @app.get("/health")
 async def health():
     """Return the API health status."""
     return {"message": "Ok"}
-
-
-@app.get("/items")
-async def get_items(limit: int | None = None):
-    """Return items, optionally limited to the requested number."""
-    items = run_sql("SELECT * FROM items")
-    if limit:
-        return items[:limit]
-    return items
-
-
-@app.get("/items/{id}")
-async def get_index_item(id: str):
-    """Return the item with the given id or raise a not-found error."""
-    item = run_sql("SELECT * FROM items WHERE id = (%s)", (id,))
-    return item
-
-
-@app.post("/items")
-async def add_items(item: Item):
-    """Add a new item to the catalog and assign it an identifier."""
-    run_sql("INSERT INTO items (name, price) VALUES (%s, %s)", (item.name, item.price))
-    return run_sql("SELECT * FROM items")
 
 
 @app.get("/db-check")
@@ -72,6 +53,67 @@ def run_sql(sql, params=None):
             cur.execute(sql, params)
             if cur.description:
                 return cur.fetchall()
+
+
+@app.get("/items")
+async def get_items(limit: int | None = None):
+    """Return items, optionally limited to the requested number."""
+    items = run_sql("SELECT * FROM items")
+    if limit:
+        return items[:limit]
+    return items
+
+
+@app.get("/items/{id}")
+async def get_index_item(id: str):
+    """Return the item with the given id or raise a not-found error."""
+    item = run_sql("SELECT * FROM items WHERE id = (%s)", (id,))
+    return item
+
+
+@app.post("/items")
+async def add_items(item: Item, x_token: str = Header(min_length=1, pattern=r"\S")):
+    """Add a new item to the catalog and assign it an identifier."""
+    if x_token:
+        rows = run_sql("SELECT token FROM session")
+        if x_token in [row[0] for row in rows]:
+            run_sql(
+                "INSERT INTO items (name, price) VALUES (%s, %s)",
+                (item.name, item.price),
+            )
+            return run_sql("SELECT * FROM items")
+    raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+@app.post("/register")
+def create_new_user(user: User):
+    hash = bcrypt.hashpw(user.password.encode("utf-8"), bcrypt.gensalt()).decode(
+        "utf-8"
+    )
+    run_sql(
+        "INSERT INTO users (name, email, password_hash, role) VALUES (%s, %s, %s, %s)",
+        (user.name, user.email, hash, "user"),
+    )
+    return run_sql(
+        "SELECT name, email, role FROM users WHERE email = %s", (user.email,)
+    )
+
+
+@app.post("/login")
+def login(user: UserCredentials):
+    rows = run_sql("SELECT password_hash, id FROM users WHERE email = %s", (user.email,))
+    if rows:
+        password_hash, user_id = rows[0]
+        if password_hash and bcrypt.checkpw(
+            user.password.encode("utf-8"),
+            password_hash.encode("utf-8"),
+        ):
+            token = secrets.token_urlsafe()
+            run_sql(
+                "INSERT INTO session (token, user_id) VALUES (%s, %s)", (token, user_id)
+            )
+            return token
+    raise HTTPException(status_code=404, detail="User credentials don't match")
 
 
 # Tutorial Codes

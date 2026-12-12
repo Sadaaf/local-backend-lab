@@ -86,3 +86,11 @@ Endpoints and their functionalities are listed below, with SQL representation
 - GET `/items/{index}` Returns the exact item from the specified 'index'. `SELECT * FROM items WHERE id = index`
 
 - POST `/items` Adds a new item with a new id for it to the existing list of items. `INSERT INTO items (id, name, price) VALUES (next_available_id, items.name,items.price)`
+
+## Day 10
+
+### Creating account and login
+
+- 'Authentication' is what is says, finding out your identity. It checks who you are in our case your email and password
+
+- 'Authorization' is what the word is, finding out if you have the access to certain things. In our case items.
