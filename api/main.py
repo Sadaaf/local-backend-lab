@@ -116,7 +116,7 @@ def login(user: UserCredentials):
                 "INSERT INTO session (token, user_id) VALUES (%s, %s)", (token, user_id)
             )
             return token
-    raise HTTPException(status_code=404, detail="User credentials don't match")
+    raise HTTPException(status_code=401, detail="User credentials don't match")
 
 
 # Tutorial Codes

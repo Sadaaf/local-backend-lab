@@ -1,0 +1,1 @@
+#when pytest sees conftest.py in api/, it adds api/ to Python's search list before running tests.

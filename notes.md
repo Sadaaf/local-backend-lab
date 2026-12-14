@@ -94,3 +94,17 @@ Endpoints and their functionalities are listed below, with SQL representation
 - 'Authentication' is what is says, finding out your identity. It checks who you are in our case your email and password
 
 - 'Authorization' is what the word is, finding out if you have the access to certain things. In our case items.
+
+## Day 11
+
+### Attacking the API
+
+From [OWASP](https://owasp.org/projects/top-ten) these are 3 vulnerabilities applicable.
+
+- 'Mishandling of exceptional conditions' Because there are a lot of edge cases left in the api that can just directly cause a crash or make it behave unpredictably.
+
+- 'Security misconfiguration' as the api lacks appropriate checks to validate inputs from user to prevent them from accessing information they are not supposed to
+
+- 'Injection' can be used to manipulate the behavior of certain API endpoints to behave in ways they are not meant to.
+
+- I tried injecting the sql +OR+1=1-- to see if I can manipulate the endpoint /items/id but it failed as flask tried to decode it as id which is integer.
