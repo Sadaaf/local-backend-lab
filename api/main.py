@@ -5,7 +5,7 @@ import secrets
 import os
 import bcrypt
 from fastapi import FastAPI, HTTPException, Header
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
 app = FastAPI()
@@ -14,18 +14,19 @@ load_dotenv()
 
 class Item(BaseModel):
     """Item model for API requests and responses."""
-    name: str
-    price: int
+
+    name: str = Field(min_length=2)
+    price: int = Field(gt=0)
 
 
 class User(BaseModel):
-    name: str
-    email: str
+    name: str = Field(min_length=3)
+    email: str = Field(pattern=r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
     password: str
 
 
 class UserCredentials(BaseModel):
-    email: str
+    email: str = Field(pattern=r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
     password: str
 
 
@@ -101,7 +102,9 @@ def create_new_user(user: User):
 
 @app.post("/login")
 def login(user: UserCredentials):
-    rows = run_sql("SELECT password_hash, id FROM users WHERE email = %s", (user.email,))
+    rows = run_sql(
+        "SELECT password_hash, id FROM users WHERE email = %s", (user.email,)
+    )
     if rows:
         password_hash, user_id = rows[0]
         if password_hash and bcrypt.checkpw(
