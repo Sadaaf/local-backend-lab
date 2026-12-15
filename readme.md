@@ -12,3 +12,11 @@ local-backend-lab/
 |-- notes.md            # Notes on what I am doing
 |-- readme.md           # Project documentation
 ```
+
+### Run it locally
+
+Use the command `docker compose up` to run the project locally.
+Prerequisites:
+
+- create a .env following the format of .env.example
+- have docker installed

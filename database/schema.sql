@@ -1,5 +1,5 @@
 CREATE TABLE users(id SERIAL PRIMARY KEY, name TEXT, email TEXT);
 CREATE TABLE items(id SERIAL PRIMARY KEY, name TEXT, price NUMERIC, owner_id INTEGER REFERENCES users(id));
-ALTER TABLE users ADD COLUMN password_hash TEXT
-ALTER TABLE users ADD COLUMN role TEXT
+ALTER TABLE users ADD COLUMN password_hash TEXT;
+ALTER TABLE users ADD COLUMN role TEXT;
 CREATE TABLE session ("id" SERIAL PRIMARY KEY, "token" TEXT UNIQUE, "user_id" INTEGER REFERENCES users(id));
